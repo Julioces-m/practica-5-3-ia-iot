@@ -179,7 +179,9 @@ const controller = new CommandController({
   remoteReady: canMove, move: measuredMove, update: data => {
     renderController(data);
     if (conversation?.enabled && conversation.state !== CONVERSATION.CONFIRM) byId("confirm").disabled = true;
-  }, log: (kind, message, detail) => log(kind, message, {vehiculo: config.vehicle, ...detail}),
+  }, log: (kind, message, detail) => {
+    if (kind !== "Propuesta") log(kind, message, {vehiculo: config.vehicle, ...detail});
+  },
   haltCapture: () => audio.cancelSegment(),
 });
 
@@ -232,7 +234,7 @@ conversation = new Conversation({
     speak: message => speechEngine.speak(message, voice),
     cancel: () => speechEngine.cancel(),
   },
-  connectedAI: () => Boolean(api.session),
+  connectedAI: () => Boolean(api.session && config.ai),
   canSuggest: text => {
     try { localProposal(text, catalog); return true; } catch { return false; }
   },
@@ -352,7 +354,7 @@ async function propose(input, assistant = false) {
   const provider = config.provider;
   await controller.interpret(async signal => {
     try {
-      const useAI = assistant ? (Boolean(input.audio) || Boolean(api.session)) :
+      const useAI = assistant ? (Boolean(input.audio) || Boolean(api.session && config.ai)) :
         (Boolean(input.audio) || byId("test-via-ai").checked || controller.mode !== "local");
       if (!useAI) {
         const proposal = localProposal(input.text, catalog);
@@ -384,7 +386,7 @@ async function propose(input, assistant = false) {
       if (!signal.aborted && error.status === 401 && api.session) api.clear(error.message);
       throw error;
     } finally {
-      if (!signal.aborted) mark("ai-latency", elapsed(start) + (assistant && !api.session && !input.audio ? " · local" : ""));
+      if (!signal.aborted) mark("ai-latency", elapsed(start) + (assistant && !(api.session && config.ai) && !input.audio ? " · local" : ""));
     }
   });
   return outcome || {proposal: controller.proposal};
