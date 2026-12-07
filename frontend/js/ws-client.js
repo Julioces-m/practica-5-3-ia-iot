@@ -90,7 +90,8 @@ export class PanelSocket {
       if (data.vehiculo_id !== vehicle) return;
       if (data.tipo_evento === "autenticacion_exitosa" && data.rol_conexion === "panel") {
         authenticated = true;
-        this.report("Panel autorizado · esperando estado");
+        clearTimeout(this.timer);
+        this.report("Panel autenticado · esperando estado");
         if (this.watcher) this.event(data);
         return;
       }
@@ -99,7 +100,7 @@ export class PanelSocket {
         this.ready = true;
         this.report("Panel autenticado");
       }
-      if (this.ready && EVENTS.has(data.tipo_evento)) this.event(data);
+      if (authenticated && EVENTS.has(data.tipo_evento)) this.event(data);
     });
     socket.addEventListener("error", () => fail("Error de transporte WSS"));
     socket.addEventListener("close", e => fail("WSS cerrado (" + e.code + ")", e.code));

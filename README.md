@@ -44,4 +44,4 @@ node --test tests/frontend/*.test.mjs
 - [Despliegue futuro en EC2 y GitHub Pages](docs/despliegue-futuro.md).
 - [Plan para una prueba posterior con dispositivo virtual](docs/prueba-futura-dispositivo-virtual.md).
 
-El monitoreo WSS del vehículo 1 se inicia con la sesión IoT. La actuación remota sigue bloqueada hasta confirmar el catálogo activo, el protocolo desplegado y una prueba aislada con ACK. En una página HTTPS, configura la URL HTTPS verificada del auxiliar en Administración para usar voz con Gemini o Groq.
+En [GitHub Pages](https://julioces-m.github.io/practica-5-3-ia-iot/), el auxiliar HTTPS ya viene configurado. El monitoreo WSS del vehículo 1 se inicia con la sesión IoT. La actuación remota sigue bloqueada hasta confirmar el catálogo activo, el protocolo desplegado y una prueba aislada con ACK.

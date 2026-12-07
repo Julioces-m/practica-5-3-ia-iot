@@ -1,7 +1,10 @@
+const pageHost = globalThis.location?.hostname;
+
 export const DEFAULTS = Object.freeze({
   api: "https://excavadora-iot-backend-bridge.vercel.app",
   ws: "wss://excavadora-iot-backend-bridge.vercel.app/api/ws",
-  ai: ["127.0.0.1", "localhost", "[::1]"].includes(globalThis.location?.hostname) ? "http://127.0.0.1:8001" : "",
+  ai: pageHost === "julioces-m.github.io" ? "https://52.202.106.94/practica-5-3-ai" :
+    ["127.0.0.1", "localhost", "[::1]"].includes(pageHost) ? "http://127.0.0.1:8001" : "",
   vehicle: 1,
   company: null,
   provider: "gemini",
