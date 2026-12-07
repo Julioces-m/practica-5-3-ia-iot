@@ -1,0 +1,23 @@
+[Unit]
+Description=Auxiliar de voz de la práctica 5.3
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=practica53
+Group=practica53
+WorkingDirectory=/opt/practica-5-3-ia-iot/backend
+EnvironmentFile=/etc/practica-5-3-ia-iot/auxiliar.env
+Environment=PYTHONDONTWRITEBYTECODE=1
+ExecStart=/opt/practica-5-3-ia-iot/backend/.venv/bin/python -m uvicorn main:app --host 127.0.0.1 --port 8001 --no-access-log
+Restart=on-failure
+RestartSec=5
+NoNewPrivileges=yes
+PrivateTmp=yes
+ProtectSystem=strict
+ProtectHome=yes
+UMask=0077
+
+[Install]
+WantedBy=multi-user.target

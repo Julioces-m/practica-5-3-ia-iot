@@ -1,0 +1,13 @@
+[
+  {"codigo":1,"nombre":"AVANZAR","frases":["avanza","avanzar","ve hacia adelante","mueve hacia adelante","muévete hacia adelante","avanza un poco","avanza un poquito"]},
+  {"codigo":2,"nombre":"RETROCEDER","frases":["retrocede","retroceder","ve hacia atrás","mueve hacia atrás","muévete hacia atrás","échate para atrás","retrocede un poco"]},
+  {"codigo":3,"nombre":"GIRAR_IZQUIERDA","frases":["gira a la izquierda","girar a la izquierda","gira un poco a la izquierda","gira un poquito a la izquierda","dobla a la izquierda"]},
+  {"codigo":4,"nombre":"GIRAR_DERECHA","frases":["gira a la derecha","girar a la derecha","gira un poco a la derecha","gira un poquito a la derecha","dobla a la derecha"]},
+  {"codigo":5,"nombre":"SUBIR_BRAZO","frases":["sube el brazo","subir brazo","levanta el brazo","levanta un poco el brazo","levanta un poquito el brazo","sube el brazo un poco"]},
+  {"codigo":6,"nombre":"BAJAR_BRAZO","frases":["baja el brazo","bajar brazo","desciende el brazo","baja un poco el brazo","baja el brazo un poco"]},
+  {"codigo":7,"nombre":"ABRIR_PALA","frases":["abre la pala","abrir pala"]},
+  {"codigo":8,"nombre":"CERRAR_PALA","frases":["cierra la pala","cerrar pala"]},
+  {"codigo":9,"nombre":"LUZ","frases":["luz","enciende la luz","enciende las luces","activa la luz","prende la luz"]},
+  {"codigo":10,"nombre":"SONIDO","frases":["sonido","activa el sonido","toca la bocina"]},
+  {"codigo":11,"nombre":"DETENER","frases":["detener","detente","alto","para","stop","quédate quieta"]}
+]

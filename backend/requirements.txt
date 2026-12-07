@@ -1,0 +1,9 @@
+fastapi>=0.135,<1
+uvicorn>=0.40,<1
+pydantic>=2.12,<3
+httpx>=0.28,<1
+python-multipart>=0.0.22,<1
+python-dotenv>=1.2,<2
+google-genai>=1.60,<3
+groq>=0.37,<2
+pytest>=9,<10
