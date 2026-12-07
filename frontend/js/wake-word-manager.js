@@ -40,7 +40,7 @@ export class WakeWordManager {
   }
 
   start(mode, track) {
-    this.current = {mode, track, failures: 0};
+    this.current = {mode, track, failures: 0, networkFailures: 0};
     this.running = true;
     this.listen();
   }
@@ -75,12 +75,43 @@ export class WakeWordManager {
         if (!text) continue;
         if (result.isFinal) {
           session.failures = 0;
+          session.networkFailures = 0;
           this.final(text);
         } else this.interim(text);
       }
     };
     recognizer.onerror = event => {
       if (this.recognition !== recognizer) return;
+      if (
+    event.error === "network" &&
+    this.mayRetry?.() &&
+    session.networkFailures < 3
+) {
+    session.networkFailures++;
+
+    const delay = session.networkFailures * 1500;
+
+    this.pause();
+
+    this.report(
+        `Reconectando voz (${session.networkFailures}/3)`
+    );
+
+    this.running = true;
+
+    this.timer = this.defer(() => {
+        if (!this.running || this.current !== session) return;
+
+        if (!this.mayRetry?.()) {
+            this.failure("Reconocimiento de voz interrumpido.");
+            return;
+        }
+
+        this.listen();
+    }, delay);
+
+    return;
+}
       const errors = {
         "not-allowed": "El navegador bloqueó el reconocimiento de voz.",
         "service-not-allowed": "El servicio de voz del navegador no está disponible.",

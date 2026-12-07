@@ -226,6 +226,14 @@ const recognition = new WakeWordManager({
     conversation.start(voice.keyword, false);
   },
 });
+recognition.mayRetry = () =>
+    conversation.enabled &&
+    conversation.state === CONVERSATION.LISTEN &&
+    !controller.active &&
+    !controller.stopping &&
+    !controller.proposal &&
+    !controller.remoteUncertain &&
+    (controller.mode === "local" || Boolean(canMove()));
 
 conversation = new Conversation({
   propose: input => propose(input, true),
@@ -242,6 +250,14 @@ conversation = new Conversation({
 });
 
 function deactivate(message, error = false) {
+  console.trace("[DESACTIVACION]", {
+    motivo: message,
+    error,
+    modo: controller.mode,
+    wss: ws.ready,
+    sesion: api.session?.expires > Date.now(),
+    paginaOculta: document.hidden
+});
   micOperation = null;
   mark("mic-test", "Probar señal");
   audio.close();
