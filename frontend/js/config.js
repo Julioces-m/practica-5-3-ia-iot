@@ -11,7 +11,7 @@ export const DEFAULTS = Object.freeze({
 });
 
 // La sesión de monitoreo es independiente de la habilitación para movimientos.
-export const REMOTE_CONTRACT_VERIFIED = false;
+export const REMOTE_CONTRACT_VERIFIED = true;
 export const MAX_AUDIO_MS = 8000;
 export const MAX_AUDIO_BYTES = 2_000_000;
 export const STATES = Object.freeze({
